@@ -254,8 +254,10 @@
   }
 
   document.getElementById("businessName")
-    .addEventListener("input", function() {
-      const slugField = document.getElementById("slug");
+  .addEventListener("input", function() {
+    if (editingClientId) return;
+
+    const slugField = document.getElementById("slug");
 
       if (!slugField.dataset.edited) {
         slugField.value = makeSlug(this.value);
@@ -571,30 +573,55 @@ document.getElementById("slug").readOnly = true;
           is_active: true
         };
 
-        const { error: insertError } = await db
-          .from("profiles")
-          .insert(clientData);
+       let successMessage;
 
-        if (insertError) throw insertError;
+if (editingClientId) {
+  const { created_by, is_active, ...updates } = clientData;
 
-        clientMessage.className = "message success";
-        clientMessage.textContent =
-          "Client successfully registered!";
-        document.getElementById("clientForm").reset();
+  const { error: updateError } = await db
+    .from("profiles")
+    .update(updates)
+    .eq("id", editingClientId);
 
-        const slugField = document.getElementById("slug");
-        delete slugField.dataset.edited;
+  if (updateError) throw updateError;
 
-        await loadDashboard();
+  successMessage = "Client profile updated successfully!";
+} else {
+  const { error: insertError } = await db
+    .from("profiles")
+    .insert(clientData);
+
+  if (insertError) throw insertError;
+
+  successMessage = "Client successfully registered!";
+}
+
+editingClientId = null;
+
+const slugField = document.getElementById("slug");
+slugField.readOnly = false;
+delete slugField.dataset.edited;
+
+clientMessage.className = "message success";
+clientMessage.textContent = successMessage;
+
+document.getElementById("clientForm").reset();
+
+document.getElementById("saveClientButton").textContent =
+  "Save New Client";
+
+await loadDashboard();
 
       } catch (error) {
         clientMessage.className = "message error";
         clientMessage.textContent =
           error.message || "Something went wrong.";
-      } finally {
-        button.disabled = false;
-        button.textContent = "Save New Client";
-      }
+     } finally {
+  button.disabled = false;
+  button.textContent = editingClientId
+    ? "Update Client"
+    : "Save New Client";
+}
     });
 async function uploadClientLogo(clientId, file) {
   const allowedTypes = [
