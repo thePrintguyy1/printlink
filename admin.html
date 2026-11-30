@@ -351,6 +351,9 @@ editButton.type = "button";
 editButton.style.marginTop = "10px";
 
 editButton.addEventListener("click", function() {
+  editingClientId = client.id;
+
+document.getElementById("slug").readOnly = true;
   document.getElementById("businessName").value =
     client.business_name || "";
 
