@@ -395,6 +395,41 @@ document.getElementById("slug").readOnly = true;
     behavior: "smooth"
   });
 });
+
+        const statusButton = document.createElement("button");
+
+statusButton.textContent = client.is_active
+  ? "Deactivate Client"
+  : "Activate Client";
+
+statusButton.type = "button";
+statusButton.style.marginTop = "10px";
+statusButton.style.marginLeft = "8px";
+
+statusButton.addEventListener("click", async function() {
+  const action = client.is_active ? "deactivate" : "activate";
+
+  const confirmed = confirm(
+    "Are you sure you want to " + action + " " +
+    client.business_name + "?"
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await db
+    .from("profiles")
+    .update({ is_active: !client.is_active })
+    .eq("id", client.id);
+
+  if (error) {
+    alert("Unable to update client status: " + error.message);
+    return;
+  }
+
+  alert("Client status updated successfully!");
+
+  await loadDashboard();
+});
   const details = document.createElement("p");
   details.className = "muted";
   details.textContent =
@@ -503,6 +538,7 @@ document.getElementById("slug").readOnly = true;
   name,
   details,
   editButton,
+  statusButton,
   qrSection,
   uploadLabel,
   uploadInput,
