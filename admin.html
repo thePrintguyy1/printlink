@@ -534,19 +534,21 @@ document.getElementById("slug").readOnly = true;
           throw new Error("Business name and slug are required.");
         }
 
-        const { data: existing, error: checkError } = await db
-          .from("profiles")
-          .select("id")
-          .eq("slug", slug)
-          .maybeSingle();
+       if (!editingClientId) {
+  const { data: existing, error: checkError } = await db
+    .from("profiles")
+    .select("id")
+    .eq("slug", slug)
+    .maybeSingle();
 
-        if (checkError) throw checkError;
+  if (checkError) throw checkError;
 
-        if (existing) {
-          throw new Error(
-            "This profile slug is already in use. Choose another one."
-          );
-        }
+  if (existing) {
+    throw new Error(
+      "This profile slug is already in use. Choose another one."
+    );
+  }
+}
 
         const clientData = {
           created_by: currentUser.id,
