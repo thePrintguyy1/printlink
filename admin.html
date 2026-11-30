@@ -430,6 +430,49 @@ statusButton.addEventListener("click", async function() {
 
   await loadDashboard();
 });
+
+        const deleteButton = document.createElement("button");
+
+deleteButton.textContent = "Delete Client";
+deleteButton.type = "button";
+deleteButton.style.marginTop = "10px";
+deleteButton.style.marginLeft = "8px";
+deleteButton.style.backgroundColor = "#dc3545";
+deleteButton.style.color = "white";
+
+deleteButton.addEventListener("click", async function() {
+  const confirmed = confirm(
+    "WARNING: Are you sure you want to permanently delete " +
+    client.business_name +
+    "? This action cannot be undone."
+  );
+
+  if (!confirmed) return;
+
+  const { error: analyticsError } = await db
+    .from("analytics_events")
+    .delete()
+    .eq("profile_id", client.id);
+
+  if (analyticsError) {
+    alert("Could not delete client analytics: " + analyticsError.message);
+    return;
+  }
+
+  const { error: profileError } = await db
+    .from("profiles")
+    .delete()
+    .eq("id", client.id);
+
+  if (profileError) {
+    alert("Could not delete client profile: " + profileError.message);
+    return;
+  }
+
+  alert("Client permanently deleted successfully!");
+
+  await loadDashboard();
+});
   const details = document.createElement("p");
   details.className = "muted";
   details.textContent =
@@ -534,11 +577,12 @@ statusButton.addEventListener("click", async function() {
     }
   });
 
-  item.append(
+ item.append(
   name,
   details,
   editButton,
   statusButton,
+  deleteButton,
   qrSection,
   uploadLabel,
   uploadInput,
