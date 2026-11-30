@@ -159,7 +159,7 @@
     </div>
 
     <div class="panel">
-      <h2>Add New Client</h2>
+     <h2 id="clientFormTitle">Add New Client</h2>
       <p class="muted">
         Create a personalised PrintLink profile for a business.
       </p>
@@ -354,6 +354,8 @@ editButton.style.marginTop = "10px";
 
 editButton.addEventListener("click", function() {
   editingClientId = client.id;
+  document.getElementById("clientFormTitle").textContent =
+  "Edit Client Profile";
 
 document.getElementById("slug").readOnly = true;
   document.getElementById("businessName").value =
@@ -606,6 +608,8 @@ clientMessage.className = "message success";
 clientMessage.textContent = successMessage;
 
 document.getElementById("clientForm").reset();
+        document.getElementById("clientFormTitle").textContent =
+  "Add New Client";
 
 document.getElementById("saveClientButton").textContent =
   "Save New Client";
