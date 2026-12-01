@@ -235,16 +235,17 @@ const slug =
 
         const links = document.getElementById("businessLinks");
 
-        addLink(
-          links,
-          "WhatsApp",
-          profile.whatsapp
-            ? normaliseUrl(
-                profile.whatsapp.replace(/[^\d]/g, ""),
-                "https://wa.me/"
-              )
-            : null
-        );
+       addLink(
+  links,
+  "WhatsApp",
+  profile.whatsapp
+    ? normaliseUrl(
+        profile.whatsapp.replace(/[^\d]/g, ""),
+        "https://wa.me/"
+      )
+    : null,
+  profile.id
+);
 
         addLink(
           links,
