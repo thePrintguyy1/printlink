@@ -145,17 +145,29 @@
         .classList.remove("hidden");
     }
 
-    function addLink(container, label, url) {
-      if (!url) return;
+    function addLink(container, label, url, profileId) {
+  if (!url) return;
 
-      const link = document.createElement("a");
-      link.textContent = label;
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+  const link = document.createElement("a");
+  link.textContent = label;
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
 
-      container.appendChild(link);
-    }
+  const platform = label.toLowerCase();
+
+  if (["whatsapp", "instagram", "facebook", "tiktok"].includes(platform)) {
+    link.addEventListener("click", function() {
+      db.from("analytics_events").insert({
+        profile_id: profileId,
+        event_type: "link_click",
+        platform: platform
+      });
+    });
+  }
+
+  container.appendChild(link);
+}
 
     function normaliseUrl(value, prefix) {
       if (!value) return null;
@@ -271,6 +283,10 @@ const slug =
 
         document.getElementById("profileContent")
           .classList.remove("hidden");
+        await db.from("analytics_events").insert({
+  profile_id: profile.id,
+  event_type: "scan"
+});
 
       } catch (error) {
         console.error("PrintLink profile error:", error);
