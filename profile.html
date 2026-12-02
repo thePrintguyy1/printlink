@@ -255,10 +255,11 @@ const slug =
 );
 
         addLink(
-          links,
-          "Facebook",
-          normaliseUrl(profile.facebook, "https://facebook.com/")
-        );
+  links,
+  "Facebook",
+  normaliseUrl(profile.facebook, "https://facebook.com/"),
+  profile.id
+);
 
         addLink(
           links,
