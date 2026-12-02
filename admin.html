@@ -387,6 +387,40 @@ document.getElementById("facebookClicks").textContent =
 
 document.getElementById("tiktokClicks").textContent =
   analytics.filter(e => e.event_type === "link_click" && e.platform === "tiktok").length;
+    const clientAnalytics = document.getElementById("clientAnalytics");
+clientAnalytics.replaceChildren();
+
+if (!clients || clients.length === 0) {
+  clientAnalytics.textContent = "No client data available.";
+} else {
+  clients.forEach(client => {
+    const clientEvents = analytics.filter(
+      event => event.profile_id === client.id
+    );
+
+    const visits = clientEvents.filter(
+      event => event.event_type === "scan"
+    ).length;
+
+    const clicks = clientEvents.filter(
+      event => event.event_type === "link_click"
+    ).length;
+
+    const item = document.createElement("div");
+    item.className = "stat";
+
+    const name = document.createElement("strong");
+    name.textContent = client.business_name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Profile Visits: " + visits +
+      " | Link Clicks: " + clicks;
+
+    item.append(name, details);
+    clientAnalytics.appendChild(item);
+  });
+}
 
     const list = document.getElementById("clientList");
     list.replaceChildren();
