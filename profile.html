@@ -248,10 +248,11 @@ const slug =
 );
 
         addLink(
-          links,
-          "Instagram",
-          normaliseUrl(profile.instagram, "https://instagram.com/")
-        );
+  links,
+  "Instagram",
+  normaliseUrl(profile.instagram, "https://instagram.com/"),
+  profile.id
+);
 
         addLink(
           links,
