@@ -368,6 +368,25 @@
   .order("created_at", { ascending: false });
 
     if (error) throw error;
+    const { data: events, error: eventsError } = await db
+  .from("analytics_events")
+  .select("profile_id, event_type, platform");
+
+if (eventsError) throw eventsError;
+
+const analytics = events || [];
+
+document.getElementById("whatsappClicks").textContent =
+  analytics.filter(e => e.event_type === "link_click" && e.platform === "whatsapp").length;
+
+document.getElementById("instagramClicks").textContent =
+  analytics.filter(e => e.event_type === "link_click" && e.platform === "instagram").length;
+
+document.getElementById("facebookClicks").textContent =
+  analytics.filter(e => e.event_type === "link_click" && e.platform === "facebook").length;
+
+document.getElementById("tiktokClicks").textContent =
+  analytics.filter(e => e.event_type === "link_click" && e.platform === "tiktok").length;
 
     const list = document.getElementById("clientList");
     list.replaceChildren();
