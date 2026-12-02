@@ -405,6 +405,21 @@ if (!clients || clients.length === 0) {
     const clicks = clientEvents.filter(
       event => event.event_type === "link_click"
     ).length;
+    const whatsapp = clientEvents.filter(
+  e => e.event_type === "link_click" && e.platform === "whatsapp"
+).length;
+
+const instagram = clientEvents.filter(
+  e => e.event_type === "link_click" && e.platform === "instagram"
+).length;
+
+const facebook = clientEvents.filter(
+  e => e.event_type === "link_click" && e.platform === "facebook"
+).length;
+
+const tiktok = clientEvents.filter(
+  e => e.event_type === "link_click" && e.platform === "tiktok"
+).length;
 
     const item = document.createElement("div");
     item.className = "stat";
@@ -413,11 +428,18 @@ if (!clients || clients.length === 0) {
     name.textContent = client.business_name;
 
     const details = document.createElement("p");
-    details.textContent =
-      "Profile Visits: " + visits +
-      " | Link Clicks: " + clicks;
+details.textContent =
+  "Profile Visits: " + visits +
+  " | Total Link Clicks: " + clicks;
 
-    item.append(name, details);
+const socialDetails = document.createElement("p");
+socialDetails.textContent =
+  "WhatsApp: " + whatsapp +
+  " | Instagram: " + instagram +
+  " | Facebook: " + facebook +
+  " | TikTok: " + tiktok;
+
+    item.append(name, details, socialDetails);
     clientAnalytics.appendChild(item);
   });
 }
