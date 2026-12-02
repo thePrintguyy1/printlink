@@ -262,10 +262,11 @@ const slug =
 );
 
         addLink(
-          links,
-          "TikTok",
-          normaliseUrl(profile.tiktok, "https://tiktok.com/@")
-        );
+  links,
+  "TikTok",
+  normaliseUrl(profile.tiktok, "https://tiktok.com/@"),
+  profile.id
+);
 
         addLink(
           links,
