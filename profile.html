@@ -157,12 +157,26 @@
   const platform = label.toLowerCase();
 
   if (["whatsapp", "instagram", "facebook", "tiktok"].includes(platform)) {
-    link.addEventListener("click", function() {
-      db.from("analytics_events").insert({
+    link.addEventListener("click", async function(event) {
+      event.preventDefault();
+
+      const newTab = window.open("about:blank", "_blank");
+
+      const { error } = await db.from("analytics_events").insert({
         profile_id: profileId,
         event_type: "link_click",
         platform: platform
       });
+
+      if (error) {
+        console.error("PrintLink click tracking error:", error);
+      }
+
+      if (newTab) {
+        newTab.location.href = url;
+      } else {
+        window.location.href = url;
+      }
     });
   }
 
