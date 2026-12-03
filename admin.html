@@ -219,6 +219,15 @@
   <p class="muted">
     Monitor client performance and social media engagement.
   </p>
+      <div style="margin: 15px 0;">
+  <label for="analyticsPeriod">Filter Analytics:</label>
+  <select id="analyticsPeriod">
+    <option value="today">Today</option>
+    <option value="7">Last 7 Days</option>
+    <option value="30">Last 30 Days</option>
+    <option value="all" selected>All Time</option>
+  </select>
+</div>
 
   <h3>Social Engagement</h3>
   <div class="stats">
@@ -370,7 +379,7 @@
     if (error) throw error;
     const { data: events, error: eventsError } = await db
   .from("analytics_events")
-  .select("profile_id, event_type, platform");
+  .select("profile_id, event_type, platform, created_at");
 
 if (eventsError) throw eventsError;
 
