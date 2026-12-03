@@ -383,7 +383,29 @@
 
 if (eventsError) throw eventsError;
 
-const analytics = events || [];
+const allAnalytics = events || [];
+
+const selectedPeriod =
+  document.getElementById("analyticsPeriod").value;
+
+const now = new Date();
+let startDate = null;
+
+if (selectedPeriod === "today") {
+  startDate = new Date(now);
+  startDate.setHours(0, 0, 0, 0);
+} else if (selectedPeriod === "7") {
+  startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+} else if (selectedPeriod === "30") {
+  startDate = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+}
+
+const analytics = selectedPeriod === "all"
+  ? allAnalytics
+  : allAnalytics.filter(event =>
+      event.created_at &&
+      new Date(event.created_at) >= startDate
+    );
 
 document.getElementById("whatsappClicks").textContent =
   analytics.filter(e => e.event_type === "link_click" && e.platform === "whatsapp").length;
