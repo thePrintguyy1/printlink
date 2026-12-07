@@ -5,8 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="One scan. Multiple connections. Powered by PrintLink.">
-<title>PrintLink | Connect Better</title>
+<meta name="description" content="One Scan. Every Connection. Bring your business links, social media and contact details together with PrintLink.">
+<title>PrintLink | One Scan. Every Connection.</title>
+
 
 <style>
 :root {
@@ -14,7 +15,8 @@
   --blue: #3978f6;
   --muted: #718096;
   --line: #e8edf4;
-  --background: #f2f5fa;
+  --background: #ffffff;
+  --light: #f5f8fd;
 }
 
 * {
@@ -23,37 +25,37 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Inter, Arial, sans-serif;
   background: var(--background);
   color: var(--navy);
-  min-height: 100vh;
-  padding: 35px 16px;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 .container {
-  width: 100%;
-  max-width: 440px;
+  width: min(1120px, calc(100% - 40px));
   margin: auto;
 }
 
-.card {
-  background: #fff;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 25px;
-  padding: 30px 24px;
-  box-shadow: 0 20px 60px rgba(16,24,39,.08);
-}
-
-.topbar {
+nav {
+  height: 82px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
 }
 
 .logo {
-  font-size: 17px;
+  font-size: 23px;
   font-weight: 900;
   letter-spacing: 2px;
 }
@@ -62,319 +64,457 @@ body {
   color: var(--blue);
 }
 
-.top-label {
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 1px;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 13px;
   font-weight: 700;
 }
 
-.profile {
-  text-align: center;
-  padding: 12px 0 25px;
+.nav-links a:hover {
+  color: var(--blue);
 }
 
-.avatar {
-  width: 92px;
-  height: 92px;
-  border-radius: 25px;
-  background: linear-gradient(135deg,#17243a,#3978f6);
+.nav-button {
+  background: var(--blue);
+  color: white !important;
+  padding: 11px 20px;
+  border-radius: 9px;
+}
+
+.hero {
+  padding: 105px 0 95px;
+  text-align: center;
+  background: linear-gradient(180deg, #f7f9ff, #ffffff);
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 7px 13px;
+  background: #eaf0ff;
+  color: var(--blue);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  max-width: 780px;
+  margin: auto;
+  font-size: clamp(40px, 6vw, 66px);
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  max-width: 620px;
+  margin: 22px auto 30px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-block;
+  padding: 15px 24px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.primary-button {
+  background: var(--blue);
   color: white;
+}
+
+.secondary-button {
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.primary-button:hover,
+.nav-button:hover {
+  background: #2864db;
+}
+
+.secondary-button:hover {
+  border-color: var(--blue);
+}
+
+.hero-note {
+  margin-top: 17px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.preview-section {
+  padding: 20px 0 85px;
+  background: #fff;
+}
+
+.preview-card {
+  max-width: 390px;
+  margin: auto;
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  box-shadow: 0 20px 60px rgba(16,24,39,.09);
+  text-align: center;
+}
+
+.preview-logo {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
   display: grid;
   place-items: center;
-  margin: auto;
-  font-size: 28px;
-  font-weight: 800;
-  overflow: hidden;
+  background: linear-gradient(135deg, #17243a, #3978f6);
+  color: white;
+  font-size: 24px;
+  font-weight: 900;
 }
 
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.preview-card h3 {
+  font-size: 19px;
+  margin-bottom: 5px;
 }
 
-.profile h1 {
-  font-size: 25px;
-  margin-top: 19px;
-  margin-bottom: 8px;
-  letter-spacing: -.5px;
-}
-
-.description {
-  font-size: 13px;
+.preview-card p {
   color: var(--muted);
-  line-height: 1.7;
-  max-width: 300px;
-  margin: auto;
+  font-size: 12px;
+  margin-bottom: 18px;
 }
 
-.connect-label {
+.preview-link {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-top: 9px;
   text-align: left;
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 1.3px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.section.light {
+  background: var(--light);
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -1px;
   margin-bottom: 13px;
 }
 
-.links {
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.steps,
+.features {
   display: grid;
-  gap: 11px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
-.social {
-  min-height: 62px;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 10px 14px;
+.feature-card,
+.step-card {
+  background: white;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  color: var(--navy);
-  text-decoration: none;
-  transition: .2s ease;
+  border-radius: 17px;
+  padding: 27px;
 }
 
-.social:not(.disabled):hover {
-  border-color: #c4d6ff;
-  background: #f8faff;
-  transform: translateY(-2px);
+.step-number {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
 }
 
-.social.disabled {
-  opacity: .55;
-  cursor: default;
-}
-
-.social-icon {
-  width: 39px;
-  height: 39px;
+.feature-icon {
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: #edf2fa;
-  font-size: 19px;
-  font-weight: 800;
+  background: #eaf0ff;
+  color: var(--blue);
+  font-size: 20px;
+  margin-bottom: 17px;
 }
 
-.social-info {
-  flex: 1;
-  text-align: left;
+.step-card h3,
+.feature-card h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
 }
 
-.social-info strong {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 4px;
-}
-
-.social-info small {
+.step-card p,
+.feature-card p {
+  font-size: 13px;
   color: var(--muted);
-  font-size: 11px;
+  line-height: 1.8;
 }
 
-.arrow {
-  color: #94a3b8;
-  font-size: 19px;
-}
-
-.contact {
-  display: block;
-  margin-top: 21px;
+.cta {
   background: var(--navy);
   color: white;
-  padding: 16px;
+  padding: 75px 25px;
   text-align: center;
-  border-radius: 13px;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
+  border-radius: 22px;
 }
 
-.contact:hover {
-  background: #263c60;
+.cta h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 12px;
 }
 
-.share {
-  width: 100%;
+.cta p {
+  color: #bdc8d9;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.cta .primary-button {
   background: white;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 15px;
-  margin-top: 10px;
   color: var(--navy);
-  font-weight: 700;
-  cursor: pointer;
 }
 
-.footer {
+footer {
+  padding: 35px 0;
+  margin-top: 75px;
+  border-top: 1px solid var(--line);
   text-align: center;
-  padding: 22px 5px;
-  font-size: 10px;
-  color: #8793a5;
-  letter-spacing: 1.5px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.footer strong {
-  color: #40516b;
+footer strong {
+  color: var(--navy);
 }
 
-@media(max-width:380px) {
-  .card { padding: 25px 17px; }
-  .profile h1 { font-size: 22px; }
+@media(max-width: 700px) {
+  nav {
+    height: 70px;
+  }
+
+  .nav-links {
+    gap: 13px;
+    font-size: 11px;
+  }
+
+  .nav-links .optional {
+    display: none;
+  }
+
+  .nav-button {
+    padding: 9px 12px;
+  }
+
+  .hero {
+    padding: 75px 0 65px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .steps,
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 65px 0;
+  }
 }
 </style>
+
 </head>
 
+
 <body>
-<main class="container">
-  <section class="card">
 
-    <header class="topbar">
-      <div class="logo">PRINT<span>LINK</span></div>
-      <div class="top-label">DIGITAL CONNECTIONS</div>
-    </header>
+<main>
+  <div class="container">
 
-    <section class="profile">
-      <div class="avatar" id="avatar">PL</div>
-      <h1 id="businessName">Your Business Name</h1>
-      <p class="description" id="description">
-        Your business description will appear here.
+    <nav>
+      <a href="#" class="logo">PRINT<span>LINK</span></a>
+
+      <div class="nav-links">
+        <a href="#features" class="optional">Features</a>
+        <a href="#how-it-works" class="optional">How It Works</a>
+        <a href="#pricing" class="optional">Pricing</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="nav-button">Get Started</a>
+      </div>
+    </nav>
+
+  </div>
+
+  <section class="hero">
+    <div class="container">
+
+      <span class="eyebrow">SMART DIGITAL BUSINESS PROFILES</span>
+
+      <h1>
+        One Scan.<br>
+        <span>Every Connection.</span>
+      </h1>
+
+      <p>
+        Bring your business links, social media, and contact details
+        together in one smart digital profile. Create your PrintLink
+        QR code and make it easier for customers to connect with you.
       </p>
-    </section>
 
-    <div class="connect-label">CONNECT WITH US</div>
+      <div class="hero-actions">
+        <a href="register.html" class="primary-button">Create Your PrintLink →</a>
+        <a href="#how-it-works" class="secondary-button">See How It Works</a>
+      </div>
 
-    <div class="links" id="socialLinks"></div>
+      <div class="hero-note">
+        One QR code. All your important business connections.
+      </div>
 
-    <a class="contact" id="contactButton" href="mailto:hello@example.com">
-      Contact Our Business
-    </a>
-
-    <button class="share" onclick="shareProfile()">
-      ↗ &nbsp; Share This Profile
-    </button>
-
+    </div>
   </section>
 
-  <footer class="footer">
-    POWERED BY <strong>THE PRINT GUY</strong>
-  </footer>
+  <section class="preview-section">
+    <div class="container">
+
+      <div class="preview-card">
+        <div class="preview-logo">PB</div>
+        <h3>Your Business Name</h3>
+        <p>Your digital business profile</p>
+
+        <div class="preview-link">☏ &nbsp; WhatsApp</div>
+        <div class="preview-link">◎ &nbsp; Instagram</div>
+        <div class="preview-link">f &nbsp; Facebook</div>
+        <div class="preview-link">♪ &nbsp; TikTok</div>
+        <div class="preview-link">✉ &nbsp; Email</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section light" id="how-it-works">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>Getting connected is simple</h2>
+        <p>Everything your customers need, accessible through one QR code.</p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step-card">
+          <div class="step-number">STEP 01</div>
+          <h3>Create Your Profile</h3>
+          <p>Add your business name, description, contact details and social media links.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">STEP 02</div>
+          <h3>Get Your QR Code</h3>
+          <p>Your unique PrintLink QR code connects customers directly to your digital profile.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">STEP 03</div>
+          <h3>Share and Connect</h3>
+          <p>Print it on your business materials or share it digitally. Let customers connect with ease.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>More than just a QR code</h2>
+        <p>A smarter way to manage and share your business identity.</p>
+      </div>
+
+      <div class="features">
+
+        <div class="feature-card">
+          <div class="feature-icon">▦</div>
+          <h3>One Smart QR Code</h3>
+          <p>Bring your important business connections together in one convenient place.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">↗</div>
+          <h3>Easy Connections</h3>
+          <p>Help customers reach your WhatsApp, social media and contact information quickly.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">▤</div>
+          <h3>Performance Insights</h3>
+          <p>Understand profile visits and link engagement through your analytics dashboard.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section light" id="pricing">
+    <div class="container">
+
+      <div class="cta">
+        <h2>Make every connection count.</h2>
+        <p>Give your business one simple link to everything that matters.</p>
+        <a href="register.html" class="primary-button">Get Started with PrintLink →</a>
+      </div>
+
+    </div>
+  </section>
+
 </main>
 
-<script>
-/*
-  PRINTLINK BUSINESS SETTINGS
-  Change the information in this section
-  to customise a business profile.
-*/
+<footer>
+  <div class="container">
+    © 2026 PrintLink. All rights reserved.
+    <br><br>
+    Powered by <strong>The Print Guy</strong>
+  </div>
+</footer>
 
-const business = {
-  name: "Your Business Name",
-  initials: "PB",
-  description: "Welcome! Connect with us through our digital platforms. We would love to hear from you.",
-  logo: "",
-
-  whatsapp: "",
-  instagram: "",
-  facebook: "",
-  tiktok: "",
-
-  email: "hello@example.com"
-};
-
-const platforms = [
-  {
-    id: "whatsapp",
-    name: "WhatsApp",
-    icon: "☏",
-    detail: "Chat with us directly"
-  },
-  {
-    id: "instagram",
-    name: "Instagram",
-    icon: "◎",
-    detail: "Follow our Instagram"
-  },
-  {
-    id: "facebook",
-    name: "Facebook",
-    icon: "f",
-    detail: "Connect on Facebook"
-  },
-  {
-    id: "tiktok",
-    name: "TikTok",
-    icon: "♪",
-    detail: "Watch our latest videos"
-  }
-];
-
-function renderProfile() {
-  document.getElementById("businessName").textContent = business.name;
-  document.getElementById("description").textContent = business.description;
-
-  const avatar = document.getElementById("avatar");
-
-  if (business.logo) {
-    const image = document.createElement("img");
-    image.src = business.logo;
-    image.alt = business.name + " logo";
-    avatar.replaceChildren(image);
-  } else {
-    avatar.textContent = business.initials;
-  }
-
-  document.getElementById("contactButton").href =
-    business.email ? "mailto:" + business.email : "#";
-
-  const links = document.getElementById("socialLinks");
-
-  platforms.forEach(platform => {
-    const url = business[platform.id];
-    const link = document.createElement("a");
-
-    link.className = "social" + (url ? "" : " disabled");
-    link.innerHTML = `
-      <span class="social-icon">${platform.icon}</span>
-      <span class="social-info">
-        <strong>${platform.name}</strong>
-        <small>${url ? platform.detail : "Link not configured yet"}</small>
-      </span>
-      <span class="arrow">${url ? "↗" : "—"}</span>
-    `;
-
-    if (url) {
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    } else {
-      link.addEventListener("click", event => event.preventDefault());
-    }
-
-    links.appendChild(link);
-  });
-}
-
-function shareProfile() {
-  const data = {
-    title: business.name + " | PrintLink",
-    text: "Connect with " + business.name,
-    url: window.location.href
-  };
-
-  if (navigator.share) {
-    navigator.share(data).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(data.url)
-      .then(() => alert("Profile link copied!"));
-  } else {
-    alert("Copy the profile address from your browser.");
-  }
-}
-
-renderProfile();
-</script>
 </body>
+
 </html>
