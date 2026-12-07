@@ -372,13 +372,24 @@
           <input id="tiktok" type="url"
             placeholder="https://tiktok.com/@yourpage">
         </div>
-        <div class="field">
+       <div class="field">
   <label for="logo">Business Logo</label>
+
   <input
     id="logo"
     type="file"
     accept="image/png,image/jpeg,image/webp,image/svg+xml">
+
   <small>PNG, JPG, WEBP or SVG. Maximum size: 2MB.</small>
+
+  <div id="logoPreviewContainer" style="margin-top: 12px; display: none;">
+    <p>Current Business Logo:</p>
+    <img
+      id="logoPreview"
+      src=""
+      alt="Business Logo Preview"
+      style="width: 100px; height: 100px; object-fit: contain; border: 1px solid #ddd; border-radius: 8px; padding: 5px;">
+  </div>
 </div>
 
       </div>
