@@ -514,6 +514,13 @@
     if (data.length === 1) {
       currentProfile = data[0];
       fillForm(currentProfile);
+      const logoPreview = document.getElementById("logoPreview");
+const logoPreviewContainer = document.getElementById("logoPreviewContainer");
+
+if (currentProfile.logo_url) {
+  logoPreview.src = currentProfile.logo_url;
+  logoPreviewContainer.style.display = "block";
+}
       document.getElementById("formTitle").textContent =
         "Edit Your Business Profile";
       saveButton.textContent = "Update Business Profile";
