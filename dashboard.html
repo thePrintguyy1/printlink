@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>My Dashboard | PrintLink</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #f2f5fa;
+      color: #101827;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #101827;
+      color: white;
+      padding: 18px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #3978f6;
+    }
+
+    .logout {
+      background: transparent;
+      border: 1px solid #526078;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 35px auto;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .welcome p {
+      color: #718096;
+      font-size: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .stat, .panel {
+      background: white;
+      border-radius: 15px;
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(16,24,39,.04);
+    }
+
+    .stat p {
+      color: #718096;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .stat strong {
+      font-size: 29px;
+    }
+
+    .panel {
+      margin-bottom: 22px;
+    }
+
+    .panel h2 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .panel-intro {
+      color: #718096;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 18px;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #e1e7f0;
+      border-radius: 9px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #3978f6;
+    }
+
+    input:disabled {
+      background: #f2f5fa;
+      color: #718096;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 95px;
+    }
+
+    button.primary {
+      background: #3978f6;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      display: none;
+      margin-top: 17px;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .qr-area {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    #qrcode {
+      background: white;
+      padding: 12px;
+      border: 1px solid #e1e7f0;
+      border-radius: 10px;
+      min-width: 150px;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qrcode img, #qrcode canvas {
+      max-width: 100%;
+    }
+
+    .qr-info {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .qr-info p {
+      color: #718096;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 15px;
+      word-break: break-word;
+    }
+
+    .qr-info a {
+      color: #3978f6;
+      font-size: 13px;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .secondary {
+      display: inline-block;
+      margin-top: 13px;
+      padding: 11px 15px;
+      background: #eaf1ff;
+      color: #2459bd;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px;
+      color: #8793a5;
+      font-size: 11px;
+    }
+
+    .footer strong {
+      color: #40516b;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: 92%;
+        margin: 25px auto;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat {
+        padding: 17px;
+      }
+
+      .stat strong {
+        font-size: 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .panel {
+        padding: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PRINT<span>LINK</span></div>
+  <button class="logout" id="logoutButton">Log Out</button>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>My Dashboard</h1>
+    <p>Manage your business profile and track your connections.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <p>QR Visits</p>
+      <strong id="scanCount">0</strong>
+    </div>
+
+    <div class="stat">
+      <p>Link Clicks</p>
+      <strong id="clickCount">0</strong>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 id="formTitle">Create Your Business Profile</h2>
+    <p class="panel-intro">
+      Add your business details. These are the details visitors will see
+      when they scan your PrintLink QR code.
+    </p>
+
+    <form id="profileForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="businessName">Business Name *</label>
+          <input id="businessName" type="text"
+            placeholder="Your business name" required>
+        </div>
+
+        <div class="field">
+          <label for="slug">Profile Address</label>
+          <input id="slug" type="text"
+            placeholder="Generated from business name"
+            disabled>
+        </div>
+
+        <div class="field full">
+          <label for="description">Business Description</label>
+          <textarea id="description"
+            placeholder="Tell visitors about your business"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel"
+            placeholder="+234...">
+        </div>
+
+        <div class="field">
+          <label for="email">Business Email</label>
+          <input id="email" type="email"
+            placeholder="business@example.com">
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">WhatsApp Link</label>
+          <input id="whatsapp" type="url"
+            placeholder="https://wa.me/234...">
+        </div>
+
+        <div class="field">
+          <label for="instagram">Instagram Link</label>
+          <input id="instagram" type="url"
+            placeholder="https://instagram.com/yourpage">
+        </div>
+
+        <div class="field">
+          <label for="facebook">Facebook Link</label>
+          <input id="facebook" type="url"
+            placeholder="https://facebook.com/yourpage">
+        </div>
+
+        <div class="field">
+          <label for="tiktok">TikTok Link</label>
+          <input id="tiktok" type="url"
+            placeholder="https://tiktok.com/@yourpage">
+        </div>
+
+      </div>
+
+      <button class="primary" type="submit" id="saveButton">
+        Save Business Profile
+      </button>
+
+      <div id="message" role="status" aria-live="polite"></div>
+
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>My QR Code</h2>
+    <p class="panel-intro">
+      Your QR code takes customers directly to your digital business profile.
+    </p>
+
+    <div class="qr-area">
+      <div id="qrcode">
+        <span style="color:#8793a5;font-size:12px;">
+          Save your profile first
+        </span>
+      </div>
+
+      <div class="qr-info">
+        <p id="qrDescription">
+          Your QR code will appear here after you save your business profile.
+        </p>
+
+        <a id="profileLink" href="#" target="_blank"
+          style="display:none;">View My Profile</a>
+
+        <br>
+
+        <button class="secondary" id="downloadQR" type="button"
+          style="display:none;">
+          Download QR Code
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  Powered by <strong>The Print Guy</strong>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+  const SUPABASE_URL =
+    "https://zrdgschtvluhxzvjtypa.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_N7xwZEblpWxhUeDBsaL-Xw_mU8Xt7KN";
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  let currentUser = null;
+  let currentProfile = null;
+
+  const form = document.getElementById("profileForm");
+  const message = document.getElementById("message");
+  const saveButton = document.getElementById("saveButton");
+
+  function showMessage(text, success = false) {
+    message.style.display = "block";
+    message.style.background = success ? "#e9f8ef" : "#fff0f0";
+    message.style.color = success ? "#176b38" : "#b42318";
+    message.textContent = text;
+  }
+
+  function makeSlug(value) {
+    return value
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  document.getElementById("businessName").addEventListener("input", function() {
+    if (!currentProfile) {
+      document.getElementById("slug").value = makeSlug(this.value);
+    }
+  });
+
+  async function loadDashboard() {
+    const { data: { user }, error: authError } = await db.auth.getUser();
+
+    if (authError || !user) {
+      window.location.href = "/login.html";
+      return;
+    }
+
+    currentUser = user;
+
+    const { data, error } = await db
+      .from("profiles")
+      .select("*")
+      .eq("created_by", currentUser.id)
+      .limit(2);
+
+    if (error) {
+      showMessage("Could not load your profile: " + error.message);
+      return;
+    }
+
+    if (data.length > 1) {
+      showMessage(
+        "Your account has more than one business profile. Please contact PrintLink support for assistance."
+      );
+      return;
+    }
+
+    if (data.length === 1) {
+      currentProfile = data[0];
+      fillForm(currentProfile);
+      document.getElementById("formTitle").textContent =
+        "Edit Your Business Profile";
+      saveButton.textContent = "Update Business Profile";
+      showQR(currentProfile.slug);
+      await loadAnalytics(currentProfile.id);
+    }
+  }
+
+  function fillForm(profile) {
+    document.getElementById("businessName").value =
+      profile.business_name || "";
+
+    document.getElementById("slug").value =
+      profile.slug || "";
+
+    document.getElementById("description").value =
+      profile.description || "";
+
+    document.getElementById("phone").value =
+      profile.phone || "";
+
+    document.getElementById("email").value =
+      profile.email || "";
+
+    document.getElementById("whatsapp").value =
+      profile.whatsapp || "";
+
+    document.getElementById("instagram").value =
+      profile.instagram || "";
+
+    document.getElementById("facebook").value =
+      profile.facebook || "";
+
+    document.getElementById("tiktok").value =
+      profile.tiktok || "";
+  }
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!currentUser) return;
+
+    const businessName =
+      document.getElementById("businessName").value.trim();
+
+    const slug = currentProfile
+      ? currentProfile.slug
+      : makeSlug(businessName);
+
+    if (!slug) {
+      showMessage("Please enter a valid business name.");
+      return;
+    }
+
+    const profileData = {
+      business_name: businessName,
+      slug,
+      description: document.getElementById("description").value.trim(),
+      phone: document.getElementById("phone").value.trim() || null,
+      email: document.getElementById("email").value.trim() || null,
+      whatsapp: document.getElementById("whatsapp").value.trim() || null,
+      instagram: document.getElementById("instagram").value.trim() || null,
+      facebook: document.getElementById("facebook").value.trim() || null,
+      tiktok: document.getElementById("tiktok").value.trim() || null
+    };
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+      let result;
+
+      if (currentProfile) {
+        result = await db
+          .from("profiles")
+          .update(profileData)
+          .eq("id", currentProfile.id)
+          .select()
+          .single();
+      } else {
+        result = await db
+          .from("profiles")
+          .insert(profileData)
+          .select()
+          .single();
+      }
+
+      if (result.error) throw result.error;
+
+      currentProfile = result.data;
+
+      document.getElementById("formTitle").textContent =
+        "Edit Your Business Profile";
+
+      saveButton.textContent = "Update Business Profile";
+
+      document.getElementById("slug").value = currentProfile.slug;
+
+      showMessage("Your business profile has been saved successfully.", true);
+
+      showQR(currentProfile.slug);
+      await loadAnalytics(currentProfile.id);
+
+    } catch (error) {
+      if (error.code === "23505") {
+        showMessage("This profile address is already in use. Please contact PrintLink support.");
+      } else {
+        showMessage(error.message);
+      }
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = currentProfile
+        ? "Update Business Profile"
+        : "Save Business Profile";
+    }
+  });
+
+  function showQR(slug) {
+    const profileUrl =
+      window.location.origin + "/b/" + encodeURIComponent(slug);
+
+    const qrBox = document.getElementById("qrcode");
+    qrBox.innerHTML = "";
+
+    new QRCode(qrBox, {
+      text: profileUrl,
+      width: 150,
+      height: 150,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    document.getElementById("qrDescription").textContent =
+      "Your profile address: " + profileUrl;
+
+    const profileLink = document.getElementById("profileLink");
+    profileLink.href = profileUrl;
+    profileLink.style.display = "inline-block";
+
+    document.getElementById("downloadQR").style.display =
+      "inline-block";
+  }
+
+  document.getElementById("downloadQR").addEventListener("click", function() {
+    const qrBox = document.getElementById("qrcode");
+    const canvas = qrBox.querySelector("canvas");
+
+    if (canvas) {
+      const link = document.createElement("a");
+      link.href = canvas.toDataURL("image/png");
+      link.download = "PrintLink-QR.png";
+      link.click();
+      return;
+    }
+
+    const image = qrBox.querySelector("img");
+
+    if (image) {
+      const link = document.createElement("a");
+      link.href = image.src;
+      link.download = "PrintLink-QR.png";
+      link.click();
+    }
+  });
+
+  async function loadAnalytics(profileId) {
+    const { data, error } = await db
+      .from("analytics_events")
+      .select("event_type")
+      .eq("profile_id", profileId);
+
+    if (error) {
+      console.error("Analytics error:", error.message);
+      return;
+    }
+
+    const scans = data.filter(event =>
+      event.event_type === "scan"
+    ).length;
+
+    const clicks = data.filter(event =>
+      event.event_type === "link_click"
+    ).length;
+
+    document.getElementById("scanCount").textContent = scans;
+    document.getElementById("clickCount").textContent = clicks;
+  }
+
+  document.getElementById("logoutButton").addEventListener("click", async function() {
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+      alert("Could not log out: " + error.message);
+      return;
+    }
+
+    window.location.href = "/login.html";
+  });
+
+  loadDashboard();
+</script>
+
+</body>
+</html>
