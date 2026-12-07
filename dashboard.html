@@ -606,7 +606,15 @@
 
       showMessage("Your business profile has been saved successfully.", true);
 
-      showQR(currentProfile.slug);
+      if (currentProfile.is_active) {
+  showQR(currentProfile.slug);
+} else {
+  document.getElementById("qrcode").innerHTML = "";
+  document.getElementById("qrDescription").textContent =
+    "Your profile is awaiting administrator approval.";
+  document.getElementById("profileLink").style.display = "none";
+  document.getElementById("downloadQR").style.display = "none";
+}
       await loadAnalytics(currentProfile.id);
 
     } catch (error) {
