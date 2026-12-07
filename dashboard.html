@@ -604,7 +604,56 @@
       if (result.error) throw result.error;
 
       currentProfile = result.data;
+const logoFile = document.getElementById("logo").files[0];
 
+if (logoFile) {
+  if (logoFile.size > 2 * 1024 * 1024) {
+    throw new Error("Logo must not exceed 2MB.");
+  }
+
+  const allowedTypes = [
+    "image/png",
+    "image/jpeg",
+    "image/webp",
+    "image/svg+xml"
+  ];
+
+  if (!allowedTypes.includes(logoFile.type)) {
+    throw new Error("Please upload a PNG, JPG, WEBP or SVG logo.");
+  }
+
+  const extension = {
+    "image/png": "png",
+    "image/jpeg": "jpg",
+    "image/webp": "webp",
+    "image/svg+xml": "svg"
+  }[logoFile.type];
+
+  const filePath =
+    currentUser.id + "/" + currentProfile.slug + "-" +
+    Date.now() + "." + extension;
+
+  const { error: uploadError } = await db.storage
+    .from("client-logos")
+    .upload(filePath, logoFile);
+
+  if (uploadError) throw uploadError;
+
+  const { data: publicUrlData } = db.storage
+    .from("client-logos")
+    .getPublicUrl(filePath);
+
+  const { data: updatedProfile, error: logoError } = await db
+    .from("profiles")
+    .update({ logo_url: publicUrlData.publicUrl })
+    .eq("id", currentProfile.id)
+    .select()
+    .single();
+
+  if (logoError) throw logoError;
+
+  currentProfile = updatedProfile;
+}
       document.getElementById("formTitle").textContent =
         "Edit Your Business Profile";
 
