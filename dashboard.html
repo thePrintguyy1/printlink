@@ -498,7 +498,15 @@
       document.getElementById("formTitle").textContent =
         "Edit Your Business Profile";
       saveButton.textContent = "Update Business Profile";
-      showQR(currentProfile.slug);
+      if (profile.is_active) {
+  showQR(profile.slug);
+} else {
+  document.getElementById("qrcode").innerHTML = "";
+  document.getElementById("qrDescription").textContent =
+    "Your profile is awaiting administrator approval.";
+  document.getElementById("profileLink").style.display = "none";
+  document.getElementById("downloadQR").style.display = "none";
+}
       await loadAnalytics(currentProfile.id);
     }
   }
@@ -577,7 +585,10 @@
       } else {
         result = await db
           .from("profiles")
-          .insert(profileData)
+          .insert({
+  ...profileData,
+  is_active: false
+})
           .select()
           .single();
       }
