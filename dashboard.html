@@ -77,6 +77,17 @@
   margin: 0;
 }
     }
+    .status-badge {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 9px 15px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
 
     .welcome p {
       color: #718096;
@@ -304,11 +315,15 @@
 
 <main class="container">
 
-  <section class="welcome">
+ <section class="welcome">
   <div class="welcome-content">
     <span class="welcome-label">PRINTLINK CUSTOMER PORTAL</span>
     <h1>Welcome to Your Dashboard</h1>
     <p>Manage your business profile, monitor QR visits and grow your customer connections.</p>
+
+    <div id="profileStatus" class="status-badge">
+      Checking profile status...
+    </div>
   </div>
 </section>
   <section class="stats">
