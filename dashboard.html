@@ -7,6 +7,35 @@
   <meta name="theme-color" content="#101827">
   <title>My Dashboard | PrintLink</title>
 
+  .welcome {
+  background: linear-gradient(135deg, #101827, #2456a6);
+  color: #ffffff;
+  padding: 35px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.welcome-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #9dbdff;
+  margin-bottom: 12px;
+}
+
+.welcome h1 {
+  color: #ffffff;
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.welcome p {
+  color: #d5def0;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
   <style>
     * {
       box-sizing: border-box;
@@ -291,10 +320,12 @@
 <main class="container">
 
   <section class="welcome">
-    <h1>My Dashboard</h1>
-    <p>Manage your business profile and track your connections.</p>
-  </section>
-
+  <div class="welcome-content">
+    <span class="welcome-label">PRINTLINK CUSTOMER PORTAL</span>
+    <h1>Welcome to Your Dashboard</h1>
+    <p>Manage your business profile, monitor QR visits and grow your customer connections.</p>
+  </div>
+</section>
   <section class="stats">
     <div class="stat">
       <p>QR Visits</p>
