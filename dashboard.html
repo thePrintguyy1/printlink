@@ -544,6 +544,17 @@
 
     if (data.length === 1) {
       currentProfile = data[0];
+      const profileStatus = document.getElementById("profileStatus");
+
+if (currentProfile.is_active) {
+  profileStatus.textContent = "✓ Profile Active";
+  profileStatus.style.background = "#dcfce7";
+  profileStatus.style.color = "#166534";
+} else {
+  profileStatus.textContent = "◷ Awaiting Administrator Approval";
+  profileStatus.style.background = "#fef3c7";
+  profileStatus.style.color = "#92400e";
+}
       fillForm(currentProfile);
       const logoPreview = document.getElementById("logoPreview");
 const logoPreviewContainer = document.getElementById("logoPreviewContainer");
