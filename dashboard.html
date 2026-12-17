@@ -76,9 +76,20 @@
   line-height: 1.6;
   margin: 0;
 }
-    }
-    .status-badge {
-      .completion-box {
+
+.status-badge {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 9px 15px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.completion-box {
   margin-top: 22px;
   max-width: 400px;
 }
@@ -102,34 +113,20 @@
 }
 
 .completion-fill {
-  .completion-message {
-  margin-top: 12px;
-  color: #ffffff;
-  font-size: 12px;
-  line-height: 1.7;
-  opacity: 0.9;
-}
   width: 0%;
   height: 100%;
   background: #ffffff;
   border-radius: 20px;
   transition: width 0.4s ease;
 }
-  display: inline-block;
-  margin-top: 20px;
-  padding: 9px 15px;
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.15);
+
+.completion-message {
+  margin-top: 12px;
   color: #ffffff;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
+  line-height: 1.7;
+  opacity: 0.9;
 }
-
-    .welcome p {
-      color: #718096;
-      font-size: 14px;
-    }
 
     .stats {
       display: grid;
@@ -367,10 +364,11 @@
     <strong id="completionPercent">0%</strong>
   </div>
 
-  <div class="completion-track">
-    <div id="completionBar" class="completion-fill"></div>
-    <div id="completionMessage" class="completion-message"></div>
-  </div>
+<div class="completion-track">
+  <div id="completionBar" class="completion-fill"></div>
+</div>
+
+<div id="completionMessage" class="completion-message"></div>
 </div>
   </div>
 </section>
