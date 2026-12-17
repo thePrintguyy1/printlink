@@ -22,39 +22,85 @@
     }
 
     header {
-      background: #101827;
-      color: white;
-      padding: 18px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
+  display: none;
+}
 
-    .logo {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f6fb;
+}
 
-    .logo span {
-      color: #3978f6;
-    }
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #101827;
+  color: #ffffff;
+  padding: 30px 22px;
+  flex-shrink: 0;
+}
 
-    .logout {
-      background: transparent;
-      border: 1px solid #526078;
-      color: white;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 45px;
+}
 
-    .container {
-      width: 90%;
-      max-width: 1100px;
-      margin: 35px auto;
-    }
+.logo span {
+  color: #3978f6;
+}
+
+.sidebar-label {
+  color: #8491a7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 13px 15px;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.sidebar-link.active {
+  background: #3978f6;
+  color: #ffffff;
+}
+
+.sidebar-link:hover {
+  background: #263750;
+  color: #ffffff;
+}
+
+.logout {
+  width: 100%;
+  margin-top: 35px;
+  background: transparent;
+  border: 1px solid #526078;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
     .welcome {
   background: linear-gradient(135deg, #101827, #2456a6);
@@ -342,14 +388,27 @@
 
 <body>
 
-<header>
-  <div class="logo">PRINT<span>LINK</span></div>
-  <button class="logout" id="logoutButton">Log Out</button>
-</header>
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+
+    <div class="logo">PRINT<span>LINK</span></div>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <a href="#overview" class="sidebar-link active">Overview</a>
+    <a href="#profile" class="sidebar-link">Business Profile</a>
+    <a href="#qr" class="sidebar-link">QR Code</a>
+
+    <button class="logout" id="logoutButton">Log Out</button>
+
+  </aside>
+
+  <div class="dashboard-main">
 
 <main class="container">
 
- <section class="welcome">
+<section class="welcome" id="overview">
   <div class="welcome-content">
     <span class="welcome-label">PRINTLINK CUSTOMER PORTAL</span>
     <h1>Welcome to Your Dashboard</h1>
@@ -384,7 +443,7 @@
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="profile">
     <h2 id="formTitle">Create Your Business Profile</h2>
     <p class="panel-intro">
       Add your business details. These are the details visitors will see
@@ -480,7 +539,7 @@
     </form>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="qr">
     <h2>My QR Code</h2>
     <p class="panel-intro">
       Your QR code takes customers directly to your digital business profile.
