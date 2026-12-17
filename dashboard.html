@@ -102,6 +102,13 @@
 }
 
 .completion-fill {
+  .completion-message {
+  margin-top: 12px;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
   width: 0%;
   height: 100%;
   background: #ffffff;
@@ -362,6 +369,7 @@
 
   <div class="completion-track">
     <div id="completionBar" class="completion-fill"></div>
+    <div id="completionMessage" class="completion-message"></div>
   </div>
 </div>
   </div>
@@ -598,19 +606,19 @@ if (currentProfile.is_active) {
 }
       fillForm(currentProfile);
       const completionFields = [
-  currentProfile.business_name,
-  currentProfile.description,
-  currentProfile.phone,
-  currentProfile.email,
-  currentProfile.whatsapp,
-  currentProfile.instagram,
-  currentProfile.facebook,
-  currentProfile.tiktok,
-  currentProfile.logo_url
+  { name: "Business Name", value: currentProfile.business_name },
+  { name: "Description", value: currentProfile.description },
+  { name: "Phone Number", value: currentProfile.phone },
+  { name: "Email Address", value: currentProfile.email },
+  { name: "WhatsApp", value: currentProfile.whatsapp },
+  { name: "Instagram", value: currentProfile.instagram },
+  { name: "Facebook", value: currentProfile.facebook },
+  { name: "TikTok", value: currentProfile.tiktok },
+  { name: "Business Logo", value: currentProfile.logo_url }
 ];
 
 const completedFields = completionFields.filter(
-  field => field && field.trim() !== ""
+  field => field.value && String(field.value).trim() !== ""
 ).length;
 
 const completionPercent = Math.round(
@@ -622,6 +630,15 @@ document.getElementById("completionPercent").textContent =
 
 document.getElementById("completionBar").style.width =
   completionPercent + "%";
+
+const missingFields = completionFields
+  .filter(field => !field.value || String(field.value).trim() === "")
+  .map(field => field.name);
+
+document.getElementById("completionMessage").textContent =
+  missingFields.length > 0
+    ? "Still needed: " + missingFields.join(", ")
+    : "✓ Your business profile is complete!";
       const logoPreview = document.getElementById("logoPreview");
 const logoPreviewContainer = document.getElementById("logoPreviewContainer");
 
