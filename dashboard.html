@@ -351,37 +351,68 @@
       color: #40516b;
     }
 
-    @media (max-width: 650px) {
-      .container {
-        width: 92%;
-        margin: 25px auto;
-      }
+  
+@media (max-width: 650px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
 
-      .stats {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 20px;
+  }
 
-      .stat {
-        padding: 17px;
-      }
+  .logo {
+    margin-bottom: 20px;
+  }
 
-      .stat strong {
-        font-size: 24px;
-      }
+  .sidebar-link {
+    display: inline-block;
+    margin: 0 4px 6px 0;
+    padding: 10px 12px;
+  }
 
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
+  .logout {
+    width: auto;
+    margin-top: 10px;
+  }
 
-      .field.full {
-        grid-column: auto;
-      }
+  .dashboard-main {
+    padding: 20px 14px;
+  }
 
-      .panel {
-        padding: 19px;
-      }
-    }
+  .container {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 17px;
+  }
+
+  .stat strong {
+    font-size: 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+}
+
     
   </style>
 </head>
@@ -571,6 +602,9 @@
   </section>
 
 </main>
+
+</div>
+</div>
 
 <footer class="footer">
   Powered by <strong>The Print Guy</strong>
