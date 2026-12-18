@@ -381,18 +381,30 @@ button.primary:hover {
       word-break: break-word;
     }
 
-    .secondary {
-      display: inline-block;
-      margin-top: 13px;
-      padding: 11px 15px;
-      background: #eaf1ff;
-      color: #2459bd;
-      border: none;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    
+.secondary {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 12px 18px;
+  background: #eaf1ff;
+  color: #2459bd;
+  border: 1px solid #d7e5ff;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.secondary:hover {
+  background: #3978f6;
+  color: #ffffff;
+  border-color: #3978f6;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(57, 120, 246, 0.18);
+}
+
 
     .footer {
       text-align: center;
