@@ -302,16 +302,25 @@ textarea {
 }
 
 
-    button.primary {
-      background: #3978f6;
-      color: white;
-      border: none;
-      padding: 14px 20px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+   
+button.primary {
+  background: linear-gradient(135deg, #3978f6, #2459bd);
+  color: #ffffff;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(57, 120, 246, 0.20);
+  transition: all 0.25s ease;
+}
+
+button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(57, 120, 246, 0.28);
+}
 
     button:disabled {
       opacity: .6;
