@@ -195,22 +195,36 @@
       margin-bottom: 25px;
     }
 
-    .stat, .panel {
-      background: white;
-      border-radius: 15px;
-      padding: 24px;
-      box-shadow: 0 8px 30px rgba(16,24,39,.04);
-    }
+   
+.stat, .panel {
+  background: #ffffff;
+  border: 1px solid #e9eef5;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 5px 20px rgba(16, 24, 39, 0.035);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
 
-    .stat p {
-      color: #718096;
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
+.stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(16, 24, 39, 0.07);
+}
 
-    .stat strong {
-      font-size: 29px;
-    }
+.stat p {
+  color: #718096;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.stat strong {
+  display: block;
+  color: #101827;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
 
     .panel {
       margin-bottom: 22px;
