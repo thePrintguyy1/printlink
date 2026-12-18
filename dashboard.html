@@ -196,14 +196,28 @@
     }
 
    
-.stat, .panel {
+
+.stat {
+  border-radius: 18px;
+  padding: 27px;
+  min-height: 190px;
+  box-shadow: 0 10px 25px rgba(16, 24, 39, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.panel {
   background: #ffffff;
   border: 1px solid #e9eef5;
   border-radius: 16px;
   padding: 26px;
   box-shadow: 0 5px 20px rgba(16, 24, 39, 0.035);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+
+.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(16, 24, 39, 0.12);
+}
+
 
 .stat:hover {
   transform: translateY(-3px);
