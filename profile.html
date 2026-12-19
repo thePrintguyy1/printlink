@@ -1,12 +1,33 @@
 
 <!DOCTYPE html>
 <html lang="en">
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Business Profile | PrintLink</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  .social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  margin: 6px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #101827;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
 
   <style>
     * {
@@ -75,6 +96,21 @@
       background: #d8eaff;
       transform: translateY(-2px);
     }
+    .social-whatsapp i {
+  color: #25D366;
+}
+
+.social-instagram i {
+  color: #E4405F;
+}
+
+.social-facebook i {
+  color: #1877F2;
+}
+
+.social-tiktok i {
+  color: #111111;
+}
 
     .footer {
       margin-top: 28px;
@@ -149,7 +185,16 @@
   if (!url) return;
 
   const link = document.createElement("a");
-  link.textContent = label;
+
+const icons = {
+  whatsapp: '<i class="fa-brands fa-whatsapp"></i>',
+  instagram: '<i class="fa-brands fa-instagram"></i>',
+  facebook: '<i class="fa-brands fa-facebook-f"></i>',
+  tiktok: '<i class="fa-brands fa-tiktok"></i>'
+};
+
+link.innerHTML = `${icons[label.toLowerCase()] || ""}<span>${label}</span>`;
+link.classList.add("social-link", `social-${label.toLowerCase()}`);
   link.href = url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
