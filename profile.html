@@ -187,7 +187,7 @@
         .classList.remove("hidden");
     }
 
-    function addLink(container, label, url, profileId) {
+    function addLink(container, label, url, profile.id{
   if (!url) return;
 
   const link = document.createElement("a");
@@ -352,10 +352,11 @@ const slug =
   profileId
 );
         addLink(
-          links,
-          "Send Email",
-          profile.email ? "mailto:" + profile.email : null
-        );
+  links,
+  "Email",
+  profile.email ? "mailto:" + profile.email : null,
+  profile.id
+);
 
         document.getElementById("loadingMessage")
           .classList.add("hidden");
