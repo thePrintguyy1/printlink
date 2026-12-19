@@ -17,7 +17,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 14px;
   padding: 12px 18px;
   margin: 6px;
   border-radius: 12px;
@@ -110,6 +110,13 @@
 .social-tiktok i {
   color: #111111;
 }
+    .social-call-now i {
+  color: #3978f6;
+}
+
+.social-email i {
+  color: #64748b;
+}
 
     .footer {
       margin-top: 28px;
@@ -189,7 +196,9 @@ const icons = {
   whatsapp: '<i class="fa-brands fa-whatsapp"></i>',
   instagram: '<i class="fa-brands fa-instagram"></i>',
   facebook: '<i class="fa-brands fa-facebook-f"></i>',
-  tiktok: '<i class="fa-brands fa-tiktok"></i>'
+  tiktok: '<i class="fa-brands fa-tiktok"></i>',
+  "call now": '<i class="fa-solid fa-phone"></i>',
+  email: '<i class="fa-solid fa-envelope"></i>'
 };
 
 link.innerHTML = `${icons[label.toLowerCase()] || ""}<span>${label}</span>`;
@@ -199,6 +208,13 @@ link.classList.add("social-link");
   link.rel = "noopener noreferrer";
 
   const platform = label.toLowerCase();
+      if (platform === "call now") {
+  link.classList.add("social-call-now");
+}
+
+if (platform === "email") {
+  link.classList.add("social-email");
+}
 
   if (["whatsapp", "instagram", "facebook", "tiktok"].includes(platform)) {
     link.classList.add(`social-${platform}`);
@@ -328,13 +344,13 @@ const slug =
 );
 
         addLink(
-          links,
-          "Call Now",
-          profile.phone
-            ? "tel:" + profile.phone.replace(/[^\d+]/g, "")
-            : null
-        );
-
+  links,
+  "Call Now",
+  profile.phone
+    ? "tel:" + profile.phone.replace(/[^\d+]/g, "")
+    : null,
+  profileId
+);
         addLink(
           links,
           "Send Email",
