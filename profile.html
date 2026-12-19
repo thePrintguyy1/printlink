@@ -193,7 +193,7 @@ const icons = {
 };
 
 link.innerHTML = `${icons[label.toLowerCase()] || ""}<span>${label}</span>`;
-link.classList.add("social-link", `social-${label.toLowerCase()}`);
+link.classList.add("social-link");
   link.href = url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -201,6 +201,7 @@ link.classList.add("social-link", `social-${label.toLowerCase()}`);
   const platform = label.toLowerCase();
 
   if (["whatsapp", "instagram", "facebook", "tiktok"].includes(platform)) {
+    link.classList.add(`social-${platform}`);
     link.addEventListener("click", async function(event) {
       event.preventDefault();
 
