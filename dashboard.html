@@ -1299,7 +1299,7 @@ if (logoFile) {
   async function loadAnalytics(profileId) {
     const { data, error } = await db
       .from("analytics_events")
-      .select("event_type")
+     .select("event_type, platform")
       .eq("profile_id", profileId);
 
     if (error) {
@@ -1314,9 +1314,28 @@ if (logoFile) {
     const clicks = data.filter(event =>
       event.event_type === "link_click"
     ).length;
+    const whatsapp = data.filter(event =>
+  event.event_type === "link_click" && event.platform === "whatsapp"
+).length;
+
+const instagram = data.filter(event =>
+  event.event_type === "link_click" && event.platform === "instagram"
+).length;
+
+const facebook = data.filter(event =>
+  event.event_type === "link_click" && event.platform === "facebook"
+).length;
+
+const tiktok = data.filter(event =>
+  event.event_type === "link_click" && event.platform === "tiktok"
+).length;
 
     document.getElementById("scanCount").textContent = scans;
     document.getElementById("clickCount").textContent = clicks;
+    document.getElementById("whatsappClicks").textContent = whatsapp;
+document.getElementById("instagramClicks").textContent = instagram;
+document.getElementById("facebookClicks").textContent = facebook;
+document.getElementById("tiktokClicks").textContent = tiktok;
   }
 
   document.getElementById("logoutButton").addEventListener("click", async function() {
