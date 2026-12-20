@@ -766,13 +766,39 @@ button.primary,
  
 <section class="stats">
 
-  <section class="social-analytics">
+  <div class="stat stat-visits">
+    <div class="stat-top">
+      <span class="stat-icon">▦</span>
+      <span class="stat-label">QR ANALYTICS</span>
+    </div>
+
+    <p>QR Visits</p>
+    <strong id="scanCount">0</strong>
+    <small>Total QR code scans</small>
+  </div>
+
+  <div class="stat stat-clicks">
+    <div class="stat-top">
+      <span class="stat-icon">↗</span>
+      <span class="stat-label">ENGAGEMENT</span>
+    </div>
+
+    <p>Link Clicks</p>
+    <strong id="clickCount">0</strong>
+    <small>Total customer connections</small>
+  </div>
+
+</section>
+
+<section class="social-analytics">
+
   <div class="section-heading">
     <h3>Social Engagement Breakdown</h3>
     <p>See which platforms your customers use to connect with you.</p>
   </div>
 
   <div class="social-analytics-grid">
+
     <div class="social-analytics-card">
       <span>WhatsApp</span>
       <strong id="whatsappClicks">0</strong>
@@ -796,6 +822,7 @@ button.primary,
       <strong id="tiktokClicks">0</strong>
       <small>Clicks</small>
     </div>
+
   </div>
 </section>
 
