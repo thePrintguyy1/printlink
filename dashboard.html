@@ -49,8 +49,16 @@
   height: auto;
   display: block;
   object-fit: contain;
-  filter: drop-shadow(0 0 5px rgba(57, 120, 246, 0.65))
-          drop-shadow(0 0 12px rgba(57, 120, 246, 0.35));
+ filter:
+  drop-shadow(0 0 4px #3978f6)
+  drop-shadow(0 0 10px #3978f6)
+  drop-shadow(0 0 20px rgba(57, 120, 246, 0.9));
+  .logo img:hover {
+  filter:
+    drop-shadow(0 0 6px #5b9aff)
+    drop-shadow(0 0 15px #3978f6)
+    drop-shadow(0 0 28px rgba(57, 120, 246, 1));
+}
   transition: filter 0.3s ease;
 }
 
