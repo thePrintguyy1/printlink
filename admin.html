@@ -749,16 +749,16 @@ if (client.created_by !== currentUser.id) {
     loginButton.disabled = true;
     loginButton.textContent = "Sending Invitation...";
 
-    try {
-      const { data, error } = await db.functions.invoke(
-        "create-customer-account",
-        {
-          body: {
-            email: client.email,
-            profileId: client.id
-          }
-        }
-      );
+   try {
+  console.log("Customer profile:", client);
+  console.log("Profile ID being sent:", client.id);
+
+  const { data, error } = await db.functions.invoke(
+    "create-customer-account",
+    {
+      body: { email: client.email, profileId: String(client.id).trim() }
+    }
+  );
 
       if (error) throw error;
       if (!data || !data.success) {
