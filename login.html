@@ -14,15 +14,20 @@
       padding: 0;
     }
 
-    body {
-      font-family: Inter, Arial, sans-serif;
-      background: #f2f5fa;
-      color: #101827;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 25px 16px;
-    }
+    
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #f2f5fa;
+  color: #101827;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 55px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
 
     .card {
       width: 100%;
@@ -137,11 +142,46 @@
     .footer strong {
       color: #40516b;
     }
+    .scan-panel {
+  width: 45%;
+  max-width: 500px;
+  height: 520px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(16, 24, 39, .12);
+}
+
+.scan-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+    @media (max-width: 850px) {
+  body {
+    flex-direction: column;
+    gap: 25px;
+    padding: 25px 16px;
+  }
+
+  .scan-panel {
+    width: 100%;
+    max-width: 430px;
+    height: 230px;
+  }
+
+  .card {
+    max-width: 430px;
+  }
+}
   </style>
 </head>
 
 <body>
 
+  <div class="scan-panel">
+  <img src="printlink-scan.png" alt="A phone scanning a PrintLink QR code">
+</div>
   <main class="card">
 
     <div class="logo">
