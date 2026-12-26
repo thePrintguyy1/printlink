@@ -718,6 +718,69 @@ deleteButton.addEventListener("click", async function() {
     }
   });
 
+        
+const loginButton = document.createElement("button");
+
+loginButton.type = "button";
+loginButton.textContent = "Generate Customer Login";
+loginButton.style.marginTop = "10px";
+loginButton.style.marginLeft = "8px";
+loginButton.style.background = "#3978f6";
+
+if (client.created_by !== currentUser.id) {
+  loginButton.textContent = "Customer Login Assigned";
+  loginButton.disabled = true;
+  loginButton.style.background = "#15803d";
+} else {
+  loginButton.addEventListener("click", async function() {
+
+    if (!client.email) {
+      alert("Please edit this business profile and add the customer's email first.");
+      return;
+    }
+
+    const confirmed = confirm(
+      "Send a PrintLink login invitation to " +
+      client.email + " for " + client.business_name + "?"
+    );
+
+    if (!confirmed) return;
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Sending Invitation...";
+
+    try {
+      const { data, error } = await db.functions.invoke(
+        "create-customer-account",
+        {
+          body: {
+            email: client.email,
+            profileId: client.id
+          }
+        }
+      );
+
+      if (error) throw error;
+      if (!data || !data.success) {
+        throw new Error(data?.error || "Invitation failed.");
+      }
+
+      alert(
+        "Customer invitation sent successfully to " +
+        client.email
+      );
+
+      await loadDashboard();
+
+    } catch (error) {
+      alert("Unable to create customer login: " + error.message);
+
+      loginButton.disabled = false;
+      loginButton.textContent = "Generate Customer Login";
+    }
+  });
+}
+
  item.append(
   name,
   details,
